@@ -1,0 +1,115 @@
+﻿<Page x:Class="TecnoPCLuisOptimizer.Views.InformacionPC"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+        <Grid Margin="30">
+
+            <Border Background="#66000000"
+                    CornerRadius="20"
+                    Padding="30">
+
+                <StackPanel>
+
+                    <TextBlock Text="🖥 INFORMACIÓN DEL EQUIPO"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               Margin="0,0,0,25"/>
+
+
+                    <TextBlock Text="Nombre del equipo:"
+                               Foreground="White"/>
+                    <TextBlock x:Name="TxtNombrePC"
+                               Foreground="White"
+                               FontSize="17"
+                               Margin="0,5,0,15"/>
+
+
+                    <TextBlock Text="Usuario:"
+                               Foreground="White"/>
+                    <TextBlock x:Name="TxtUsuario"
+                               Foreground="White"
+                               FontSize="17"
+                               Margin="0,5,0,15"/>
+
+
+                    <TextBlock Text="Windows:"
+                               Foreground="White"/>
+                    <TextBlock x:Name="TxtWindows"
+                               Foreground="White"
+                               FontSize="17"
+                               Margin="0,5,0,15"/>
+
+
+                    <TextBlock Text="Procesador:"
+                               Foreground="White"/>
+                    <TextBlock x:Name="TxtProcesador"
+                               Foreground="White"
+                               FontSize="17"
+                               TextWrapping="Wrap"
+                               Margin="0,5,0,15"/>
+
+
+                    <TextBlock Text="Memoria RAM:"
+                               Foreground="White"/>
+                    <TextBlock x:Name="TxtMemoria"
+                               Foreground="White"
+                               FontSize="17"
+                               Margin="0,5,0,15"/>
+
+
+                    <TextBlock Text="Fabricante:"
+                               Foreground="White"/>
+                    <TextBlock x:Name="TxtFabricante"
+                               Foreground="White"
+                               FontSize="17"
+                               Margin="0,5,0,15"/>
+
+
+                    <TextBlock Text="Modelo:"
+                               Foreground="White"/>
+                    <TextBlock x:Name="TxtModelo"
+                               Foreground="White"
+                               FontSize="17"
+                               Margin="0,5,0,15"/>
+
+
+                    <TextBlock Text="🔧 Placa Madre:"
+                               Foreground="White"/>
+                    <TextBlock x:Name="TxtPlaca"
+                               Foreground="White"
+                               FontSize="17"
+                               TextWrapping="Wrap"
+                               Margin="0,5,0,15"/>
+
+
+                    <TextBlock Text="🎮 Tarjeta Gráfica:"
+                               Foreground="White"/>
+                    <TextBlock x:Name="TxtGrafica"
+                               Foreground="White"
+                               FontSize="17"
+                               TextWrapping="Wrap"
+                               Margin="0,5,0,15"/>
+
+
+                    <TextBlock Text="💾 Discos:"
+                               Foreground="White"/>
+                    <TextBlock x:Name="TxtDisco"
+                               Foreground="White"
+                               FontSize="17"
+                               TextWrapping="Wrap"
+                               Margin="0,5,0,15"/>
+
+
+                </StackPanel>
+
+            </Border>
+
+        </Grid>
+
+    </ScrollViewer>
+
+</Page>
