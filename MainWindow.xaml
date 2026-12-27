@@ -120,6 +120,10 @@
                         Style="{StaticResource MenuButton}"
                         Background="#4527A0" Click="Backup_Click"/>
 
+                <Button Content="🔄 Actualizaciones"
+                        Style="{StaticResource MenuButton}"
+                        Background="#00695C" Click="Actualizaciones_Click"/>
+
                 <Button Content="⚙ Configuración"
                         Style="{StaticResource MenuButton}"
                         Background="#455A64" Click="Configuracion_Click"/>

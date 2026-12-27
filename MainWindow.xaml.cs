@@ -387,6 +387,9 @@ namespace TecnoPCLuisOptimizer
         // CONFIGURACIÓN
         // ============================================================
 
+        private void Actualizaciones_Click(object sender, RoutedEventArgs e) =>
+            new Views.VentanaActualizaciones { Owner = this }.ShowDialog();
+
         private void Configuracion_Click(object sender, RoutedEventArgs e)
         {
             System.Diagnostics.Process.Start(
