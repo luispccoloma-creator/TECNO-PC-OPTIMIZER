@@ -12,7 +12,13 @@
 		<EnableWindowsTargeting>true</EnableWindowsTargeting>
 
 		<ApplicationManifest>app.manifest</ApplicationManifest>
+
+		<ApplicationIcon>TecnoPCLuisOptimizer.ico</ApplicationIcon>
 	</PropertyGroup>
+
+	<ItemGroup>
+	  <Content Include="TecnoPCLuisOptimizer.ico" />
+	</ItemGroup>
 
 	<ItemGroup>
 		<PackageReference Include="System.Management" Version="10.0.2" />
