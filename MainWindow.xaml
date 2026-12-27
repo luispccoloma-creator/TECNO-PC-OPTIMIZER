@@ -8,22 +8,48 @@
 
     <Window.Resources>
 
-        <Style x:Key="MenuButton" TargetType="Button">
-            <Setter Property="Height" Value="36"/>
-            <Setter Property="Margin" Value="0,3,0,0"/>
+        <Style TargetType="Button">
             <Setter Property="Foreground" Value="White"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Background" Value="#2A2A2A"/>
-            <Setter Property="BorderBrush" Value="#4A4A4A"/>
+            <Setter Property="Background" Value="#1565C0"/>
+            <Setter Property="BorderBrush" Value="#66FFFFFF"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Fondo" CornerRadius="10" BorderThickness="1"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Fondo" Property="BorderBrush" Value="#00E5FF"/>
+                                <Setter TargetName="Fondo" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Fondo" Property="BorderBrush" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Fondo" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
-        <Style x:Key="ProfileButton" TargetType="Button">
-            <Setter Property="Height" Value="48"/>
+        <Style x:Key="MenuButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="0,3,0,0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+
+        <Style x:Key="ProfileButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Height" Value="38"/>
             <Setter Property="Margin" Value="5"/>
             <Setter Property="Foreground" Value="White"/>
-            <Setter Property="FontSize" Value="15"/>
-            <Setter Property="Background" Value="#1C2638"/>
-            <Setter Property="BorderBrush" Value="#00BFFF"/>
+            <Setter Property="FontSize" Value="13"/>
         </Style>
 
     </Window.Resources>
@@ -37,7 +63,7 @@
 
         <!-- MENU LATERAL -->
         <Border Grid.Column="0"
-                Background="#181818">
+                Background="#0B1426">
 
             <StackPanel Margin="10">
 
@@ -60,43 +86,43 @@
 
                 <Button Content="🏠 Inicio"
                         Style="{StaticResource MenuButton}"
-                        Click="Inicio_Click"/>
+                        Background="#1565C0" Click="Inicio_Click"/>
 
                 <Button Content="🖥 Información PC"
                         Style="{StaticResource MenuButton}"
-                        Click="InformacionPC_Click"/>
+                        Background="#00838F" Click="InformacionPC_Click"/>
 
                 <Button Content="🚀 Optimizar"
                         Style="{StaticResource MenuButton}"
-                        Click="Optimizar_Click"/>
+                        Background="#6A1B9A" Click="Optimizar_Click"/>
 
                 <Button Content="🧹 Limpieza"
                         Style="{StaticResource MenuButton}"
-                        Click="Limpieza_Click"/>
+                        Background="#2E7D32" Click="Limpieza_Click"/>
 
                 <Button Content="📦 Programas"
                         Style="{StaticResource MenuButton}"
-                        Click="Programas_Click"/>
+                        Background="#B45309" Click="Programas_Click"/>
 
                 <Button Content="🔧 Reparación"
                         Style="{StaticResource MenuButton}"
-                        Click="Reparacion_Click"/>
+                        Background="#C62828" Click="Reparacion_Click"/>
 
                 <Button Content="🎨 Personalización"
                         Style="{StaticResource MenuButton}"
-                        Click="Personalizacion_Click"/>
+                        Background="#AD1457" Click="Personalizacion_Click"/>
 
                 <Button Content="🌐 Red"
                         Style="{StaticResource MenuButton}"
-                        Click="Red_Click"/>
+                        Background="#0277BD" Click="Red_Click"/>
 
                 <Button Content="💾 Backup"
                         Style="{StaticResource MenuButton}"
-                        Click="Backup_Click"/>
+                        Background="#4527A0" Click="Backup_Click"/>
 
                 <Button Content="⚙ Configuración"
                         Style="{StaticResource MenuButton}"
-                        Click="Configuracion_Click"/>
+                        Background="#455A64" Click="Configuracion_Click"/>
 
             </StackPanel>
         </Border>
@@ -147,16 +173,16 @@
 
             <!-- INFORMACION DEL PC -->
             <Border x:Name="PanelInformacionPC"
-                    Width="700"
-                    Height="550"
-                    Background="#66000000"
+                    Width="850"
+                    Height="580"
+                    Background="#CC0B1426" BorderBrush="#00BFFF" BorderThickness="1"
                     CornerRadius="20"
                     Visibility="Collapsed"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center">
 
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="30">
+                    <StackPanel Margin="20">
 
                         <StackPanel Orientation="Horizontal"
                                     HorizontalAlignment="Center">
@@ -170,55 +196,71 @@
                                        VerticalAlignment="Center"/>
                         </StackPanel>
 
-                        <TextBlock x:Name="TxtSistema"
+                        <UniformGrid Columns="2" Margin="0,10,0,0">
+<Border Background="#E6101C33" BorderBrush="#29B6F6" BorderThickness="5,1,1,1" CornerRadius="10" Padding="12,6" Margin="4">
+<TextBlock x:Name="TxtSistema"
                                    Foreground="White"
-                                   FontSize="18"
-                                   Margin="0,20,0,0"/>
+                                   FontSize="13"/>
+</Border>
 
-                        <TextBlock x:Name="TxtUsuario"
+                        <Border Background="#E6101C33" BorderBrush="#AB47BC" BorderThickness="5,1,1,1" CornerRadius="10" Padding="12,6" Margin="4">
+<TextBlock x:Name="TxtUsuario"
                                    Foreground="White"
-                                   FontSize="18"/>
+                                   FontSize="13"/>
+</Border>
 
-                        <TextBlock x:Name="TxtNombrePC"
+                        <Border Background="#E6101C33" BorderBrush="#26A69A" BorderThickness="5,1,1,1" CornerRadius="10" Padding="12,6" Margin="4">
+<TextBlock x:Name="TxtNombrePC"
                                    Foreground="White"
-                                   FontSize="18"/>
+                                   FontSize="13"/>
+</Border>
 
-                        <TextBlock x:Name="TxtProcesador"
+                        <Border Background="#E6101C33" BorderBrush="#7E57C2" BorderThickness="5,1,1,1" CornerRadius="10" Padding="12,6" Margin="4">
+<TextBlock x:Name="TxtProcesador"
                                    Foreground="White"
-                                   FontSize="18"
+                                   FontSize="13"
                                    TextWrapping="Wrap"/>
+</Border>
 
-                        <TextBlock x:Name="TxtMemoria"
+                        <Border Background="#E6101C33" BorderBrush="#FFA726" BorderThickness="5,1,1,1" CornerRadius="10" Padding="12,6" Margin="4">
+<TextBlock x:Name="TxtMemoria"
                                    Foreground="White"
-                                   FontSize="18"/>
+                                   FontSize="13"/>
+</Border>
 
-                        <TextBlock x:Name="TxtFabricante"
+                        <Border Background="#E6101C33" BorderBrush="#EF5350" BorderThickness="5,1,1,1" CornerRadius="10" Padding="12,6" Margin="4">
+<TextBlock x:Name="TxtFabricante"
                                    Foreground="White"
-                                   FontSize="18"/>
+                                   FontSize="13"/>
+</Border>
 
-                        <TextBlock x:Name="TxtModelo"
+                        <Border Background="#E6101C33" BorderBrush="#EC407A" BorderThickness="5,1,1,1" CornerRadius="10" Padding="12,6" Margin="4">
+<TextBlock x:Name="TxtModelo"
                                    Foreground="White"
-                                   FontSize="18"/>
+                                   FontSize="13"/>
+</Border>
 
-                        <TextBlock x:Name="TxtPlaca"
+                        <Border Background="#E6101C33" BorderBrush="#66BB6A" BorderThickness="5,1,1,1" CornerRadius="10" Padding="12,6" Margin="4">
+<TextBlock x:Name="TxtPlaca"
                                    Foreground="White"
-                                   FontSize="18"
+                                   FontSize="13"
                                    TextWrapping="Wrap"/>
+</Border>
 
-                        <TextBlock x:Name="TxtGrafica"
+                        <Border Background="#E6101C33" BorderBrush="#26C6DA" BorderThickness="5,1,1,1" CornerRadius="10" Padding="12,6" Margin="4">
+<TextBlock x:Name="TxtGrafica"
                                    Foreground="White"
-                                   FontSize="18"
+                                   FontSize="13"
                                    TextWrapping="Wrap"/>
+</Border>
+</UniformGrid>
 
-                        <TextBlock x:Name="TxtDisco"
-                                   Foreground="White"
-                                   FontSize="18"
-                                   TextWrapping="Wrap"/>
+                        <UniformGrid x:Name="PanelDiscos" Columns="4" Margin="0,8,0,0" VerticalAlignment="Top"/>
 
                         <Button Content="⬅ Volver"
-                                Click="VolverInicio_Click"
+                                Background="#00695C" Click="VolverInicio_Click"
                                 Width="200"
-                                Margin="0,30,0,0"/>
+                                Margin="0,10,0,0"/>
                     </StackPanel>
                 </ScrollViewer>
             </Border>
@@ -270,65 +312,85 @@
                                 BorderBrush="#355474"
                                 BorderThickness="1"
                                 CornerRadius="12"
-                                Padding="18"
+                                Padding="8"
                                 Margin="0,0,18,0">
 
-                            <ScrollViewer VerticalScrollBarVisibility="Visible"
+                            <ScrollViewer VerticalScrollBarVisibility="Auto"
                                           HorizontalScrollBarVisibility="Disabled">
 
-                                <StackPanel Margin="0,0,8,0">
+                                <StackPanel Margin="0">
 
-                                    <TextBlock Text="⚙ Hardware del equipo"
+                                    <TextBlock Text="⚙ Tu hardware"
                                                Foreground="White"
-                                               FontSize="20"
+                                               FontSize="16"
                                                FontWeight="Bold"
                                                HorizontalAlignment="Center"
-                                               Margin="0,0,0,20"/>
+                                               Margin="0,0,0,8"/>
 
-                                    <TextBlock Text="Tipo de equipo"
-                                               Foreground="#00D9FF"
+                                    <Border Background="#E6101C33" BorderBrush="#29B6F6" BorderThickness="4,1,1,1" CornerRadius="8" Padding="8,4" Margin="0,0,0,6">
+<StackPanel>
+<TextBlock Text="Tipo de equipo"
+                                               Foreground="#29B6F6"
                                                FontWeight="Bold"/>
 
                                     <TextBlock x:Name="TxtTipoEquipo"
                                                Foreground="White"
                                                TextWrapping="Wrap"
-                                               Margin="0,4,0,15"/>
+                                               Margin="0,2,0,0"/>
+</StackPanel>
+</Border>
 
-                                    <TextBlock Text="Procesador"
-                                               Foreground="#00D9FF"
+                                    <Border Background="#E6101C33" BorderBrush="#AB47BC" BorderThickness="4,1,1,1" CornerRadius="8" Padding="8,4" Margin="0,0,0,6">
+<StackPanel>
+<TextBlock Text="Procesador"
+                                               Foreground="#AB47BC"
                                                FontWeight="Bold"/>
 
                                     <TextBlock x:Name="TxtCpuOptimizacion"
                                                Foreground="White"
                                                TextWrapping="Wrap"
-                                               Margin="0,4,0,15"/>
+                                               Margin="0,2,0,0"/>
+</StackPanel>
+</Border>
 
-                                    <TextBlock Text="Gráficos"
-                                               Foreground="#00D9FF"
+                                    <Border Background="#E6101C33" BorderBrush="#26C6DA" BorderThickness="4,1,1,1" CornerRadius="8" Padding="8,4" Margin="0,0,0,6">
+<StackPanel>
+<TextBlock Text="Gráficos"
+                                               Foreground="#26C6DA"
                                                FontWeight="Bold"/>
 
                                     <TextBlock x:Name="TxtGpuOptimizacion"
                                                Foreground="White"
                                                TextWrapping="Wrap"
-                                               Margin="0,4,0,15"/>
+                                               Margin="0,2,0,0"/>
+</StackPanel>
+</Border>
 
-                                    <TextBlock Text="Memoria RAM"
-                                               Foreground="#00D9FF"
+                                    <Border Background="#E6101C33" BorderBrush="#FFA726" BorderThickness="4,1,1,1" CornerRadius="8" Padding="8,4" Margin="0,0,0,6">
+<StackPanel>
+<TextBlock Text="Memoria RAM"
+                                               Foreground="#FFA726"
                                                FontWeight="Bold"/>
 
                                     <TextBlock x:Name="TxtRamOptimizacion"
                                                Foreground="White"
                                                TextWrapping="Wrap"
-                                               Margin="0,4,0,15"/>
+                                               Margin="0,2,0,0"/>
+</StackPanel>
+</Border>
 
-                                    <TextBlock Text="Almacenamiento"
-                                               Foreground="#00D9FF"
+                                    <Border Background="#E6101C33" BorderBrush="#EC407A" BorderThickness="4,1,1,1" CornerRadius="8" Padding="8,4" Margin="0,0,0,6">
+<StackPanel>
+<TextBlock Text="Almacenamiento"
+                                               Foreground="#EC407A"
                                                FontWeight="Bold"/>
 
                                     <TextBlock x:Name="TxtDiscoOptimizacion"
                                                Foreground="White"
                                                TextWrapping="Wrap"
                                                Margin="0,4,0,0"/>
+</StackPanel>
+</Border>
 
                                 </StackPanel>
                             </ScrollViewer>
@@ -350,47 +412,47 @@
                                 <Button Content="🏠 General"
                                         Tag="General"
                                         Style="{StaticResource ProfileButton}"
-                                        Click="Perfil_Click"/>
+                                        Background="#1565C0" Click="Perfil_Click"/>
 
                                 <Button Content="🎮 Gamer"
                                         Tag="Gamer"
                                         Style="{StaticResource ProfileButton}"
-                                        Click="Perfil_Click"/>
+                                        Background="#C62828" Click="Perfil_Click"/>
 
                                 <Button Content="📺 Streaming"
                                         Tag="Streaming"
                                         Style="{StaticResource ProfileButton}"
-                                        Click="Perfil_Click"/>
+                                        Background="#6A1B9A" Click="Perfil_Click"/>
 
                                 <Button Content="🎮📺 Gamer + Stream"
                                         Tag="Gamer + Streaming"
                                         Style="{StaticResource ProfileButton}"
-                                        Click="Perfil_Click"/>
+                                        Background="#AD1457" Click="Perfil_Click"/>
 
                                 <Button Content="🎨 Diseño"
                                         Tag="Diseño"
                                         Style="{StaticResource ProfileButton}"
-                                        Click="Perfil_Click"/>
+                                        Background="#B45309" Click="Perfil_Click"/>
 
                                 <Button Content="💻 Programación"
                                         Tag="Programación"
                                         Style="{StaticResource ProfileButton}"
-                                        Click="Perfil_Click"/>
+                                        Background="#00796B" Click="Perfil_Click"/>
 
                                 <Button Content="🎬 Multimedia"
                                         Tag="Multimedia"
                                         Style="{StaticResource ProfileButton}"
-                                        Click="Perfil_Click"/>
+                                        Background="#4527A0" Click="Perfil_Click"/>
 
                                 <Button Content="🎓 Estudiantil"
                                         Tag="Estudiantil"
                                         Style="{StaticResource ProfileButton}"
-                                        Click="Perfil_Click"/>
+                                        Background="#2E7D32" Click="Perfil_Click"/>
 
                                 <Button Content="🔋 Laptop"
                                         Tag="Laptop"
                                         Style="{StaticResource ProfileButton}"
-                                        Click="Perfil_Click"/>
+                                        Background="#455A64" Click="Perfil_Click"/>
                             </UniformGrid>
 
                             <Border Background="#24384C"
@@ -422,17 +484,17 @@
                                 Margin="0,20,0,0">
 
                         <Button Content="⬅ Volver"
-                                Click="VolverInicio_Click"
-                                Width="170"
-                                Height="38"
+                                Background="#00695C" Click="VolverInicio_Click"
+                                Width="110"
+                                Height="28"
                                 Margin="5"/>
 
                         <Button x:Name="BtnContinuarOptimizacion"
                                 Content="Continuar con el perfil"
-                                Click="ContinuarOptimizacion_Click"
+                                Background="#1565C0" Click="ContinuarOptimizacion_Click"
                                 IsEnabled="False"
-                                Width="220"
-                                Height="38"
+                                Width="170"
+                                Height="28"
                                 Margin="5"/>
                     </StackPanel>
                 </Grid>

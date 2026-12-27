@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 using System.Management;
 using System.Windows;
 using System.Windows.Controls;
@@ -17,6 +18,15 @@ namespace TecnoPCLuisOptimizer
             InitializeComponent();
 
             pcService = new PCInfoService();
+
+            PanelBienvenida.Width = 850;
+            PanelBienvenida.Height = 570;
+            PanelBienvenida.Child = new Views.PanelInicio(
+                ("⚡ Inicio de Windows", "#B45309", () => new Views.VentanaArranque { Owner = this }.ShowDialog()),
+                ("🚀 Optimizar", "#6A1B9A", () => Optimizar_Click(this, new RoutedEventArgs())),
+                ("🧹 Limpieza", "#2E7D32", () => Limpieza_Click(this, new RoutedEventArgs())),
+                ("🔧 Reparación", "#C62828", () => Reparacion_Click(this, new RoutedEventArgs())),
+                ("🌐 Velocidad de Internet", "#0277BD", () => Red_Click(this, new RoutedEventArgs())));
         }
 
 
@@ -48,6 +58,35 @@ namespace TecnoPCLuisOptimizer
         // INFORMACIÓN DEL PC
         // ============================================================
 
+        // Nombre real: edición, versión y compilación
+        private static string NombreWindows(string respaldo)
+        {
+            try
+            {
+                string nombre = respaldo;
+
+                using (var q = new ManagementObjectSearcher(
+                    "SELECT Caption, BuildNumber, OSArchitecture FROM Win32_OperatingSystem"))
+                {
+                    foreach (var o in q.Get())
+                    {
+                        using var clave = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(
+                            @"SOFTWARE\Microsoft\Windows NT\CurrentVersion");
+
+                        nombre = $"{o["Caption"]} {clave?.GetValue("DisplayVersion")} " +
+                                 $"(compilación {o["BuildNumber"]}, {o["OSArchitecture"]})";
+                    }
+                }
+
+                return nombre;
+            }
+            catch
+            {
+                return respaldo;
+            }
+        }
+
+
         private void InformacionPC_Click(object sender, RoutedEventArgs e)
         {
             OcultarPaneles();
@@ -57,7 +96,7 @@ namespace TecnoPCLuisOptimizer
             var pc = pcService.ObtenerInformacionPC();
 
             TxtSistema.Text =
-                "Windows: " + pc.SistemaOperativo;
+                "Sistema: " + NombreWindows(pc.SistemaOperativo);
 
             TxtUsuario.Text =
                 "Usuario: " + pc.Usuario;
@@ -85,8 +124,7 @@ namespace TecnoPCLuisOptimizer
 
 
             // Mostrar todos los discos con su tipo
-            TxtDisco.Text =
-                CrearResumenDiscos();
+            Views.PanelInicio.LlenarDiscos(PanelDiscos, pcService.ObtenerTipoDiscoUnidad);
         }
 
 
@@ -267,163 +305,9 @@ namespace TecnoPCLuisOptimizer
         // CONTINUAR OPTIMIZACIÓN
         // ============================================================
 
-        private void ContinuarOptimizacion_Click(
-            object sender,
-            RoutedEventArgs e)
+        private void ContinuarOptimizacion_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(
-                "Perfil seleccionado: " +
-                perfilSeleccionado +
-                Environment.NewLine +
-                Environment.NewLine +
-                "Se mostrarán recomendaciones antes de aplicar cualquier cambio." +
-                Environment.NewLine +
-                Environment.NewLine +
-                "Por ahora no se ha modificado ninguna configuración de Windows.",
-                "Optimización segura",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
-        }
-
-
-        // ============================================================
-        // RESUMEN DE TODOS LOS DISCOS
-        // ============================================================
-
-        private string CrearResumenDiscos()
-        {
-            try
-            {
-                string resultado =
-                    "💾 Discos:" +
-                    Environment.NewLine +
-                    Environment.NewLine;
-
-
-                bool hayDiscos = false;
-
-
-                foreach (DriveInfo unidad in DriveInfo.GetDrives())
-                {
-                    if (!unidad.IsReady)
-                        continue;
-
-
-                    hayDiscos = true;
-
-
-                    double totalGb =
-                        unidad.TotalSize /
-                        1024.0 /
-                        1024.0 /
-                        1024.0;
-
-
-                    double libreGb =
-                        unidad.AvailableFreeSpace /
-                        1024.0 /
-                        1024.0 /
-                        1024.0;
-
-
-                    int porcentajeLibre =
-                        totalGb > 0
-                        ? (int)Math.Round(
-                            (libreGb / totalGb) * 100)
-                        : 0;
-
-
-                    porcentajeLibre =
-                        Math.Clamp(
-                            porcentajeLibre,
-                            0,
-                            100);
-
-
-                    int bloquesLibres =
-                        (int)Math.Round(
-                            porcentajeLibre / 10.0);
-
-
-                    string barra =
-                        new string(
-                            '█',
-                            bloquesLibres) +
-
-                        new string(
-                            '░',
-                            10 - bloquesLibres);
-
-
-                    // ====================================================
-                    // DETECTAR TIPO DEL DISCO
-                    // ====================================================
-
-                    string tipoDisco =
-                        pcService.ObtenerTipoDiscoUnidad(
-                            unidad.Name);
-
-
-                    if (string.IsNullOrWhiteSpace(tipoDisco))
-                    {
-                        tipoDisco =
-                            "Tipo no identificado";
-                    }
-
-
-                    // ====================================================
-                    // MOSTRAR INFORMACIÓN
-                    // ====================================================
-
-                    resultado +=
-                        "💾 " +
-                        unidad.Name +
-                        " (" +
-                        unidad.DriveFormat +
-                        ")" +
-                        Environment.NewLine +
-
-                        "   Tipo: " +
-                        tipoDisco +
-                        Environment.NewLine +
-
-                        "   [" +
-                        barra +
-                        "] " +
-                        porcentajeLibre +
-                        "% libre" +
-                        Environment.NewLine +
-
-                        "   " +
-                        Math.Round(
-                            libreGb,
-                            2) +
-                        " GB disponibles de " +
-
-                        Math.Round(
-                            totalGb,
-                            2) +
-                        " GB" +
-
-                        Environment.NewLine +
-                        Environment.NewLine;
-                }
-
-
-                if (!hayDiscos)
-                {
-                    return
-                        "💾 Discos: No detectados";
-                }
-
-
-                return resultado.TrimEnd();
-            }
-            catch
-            {
-                return
-                    "💾 Discos: No detectados";
-            }
+            new Views.VentanaAjustes(perfilSeleccionado) { Owner = this }.ShowDialog();
         }
 
 
@@ -443,12 +327,9 @@ namespace TecnoPCLuisOptimizer
         // LIMPIEZA
         // ============================================================
 
-        private void Limpieza_Click(
-            object sender,
-            RoutedEventArgs e)
+        private void Limpieza_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(
-                "Limpieza próximamente");
+            new Views.VentanaLimpiar { Owner = this }.ShowDialog();
         }
 
 
@@ -456,12 +337,9 @@ namespace TecnoPCLuisOptimizer
         // PROGRAMAS
         // ============================================================
 
-        private void Programas_Click(
-            object sender,
-            RoutedEventArgs e)
+        private void Programas_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(
-                "Centro de instalación próximamente");
+            new Views.VentanaProgramas { Owner = this }.ShowDialog();
         }
 
 
@@ -469,12 +347,9 @@ namespace TecnoPCLuisOptimizer
         // REPARACIÓN
         // ============================================================
 
-        private void Reparacion_Click(
-            object sender,
-            RoutedEventArgs e)
+        private void Reparacion_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(
-                "Reparación próximamente");
+            new Views.VentanaReparacion { Owner = this }.ShowDialog();
         }
 
 
@@ -482,12 +357,9 @@ namespace TecnoPCLuisOptimizer
         // PERSONALIZACIÓN
         // ============================================================
 
-        private void Personalizacion_Click(
-            object sender,
-            RoutedEventArgs e)
+        private void Personalizacion_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(
-                "Personalización próximamente");
+            new Views.VentanaPersonalizar { Owner = this }.ShowDialog();
         }
 
 
@@ -495,12 +367,9 @@ namespace TecnoPCLuisOptimizer
         // RED
         // ============================================================
 
-        private void Red_Click(
-            object sender,
-            RoutedEventArgs e)
+        private void Red_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(
-                "Red próximamente");
+            new Views.VentanaVelocidad { Owner = this }.ShowDialog();
         }
 
 
@@ -508,12 +377,9 @@ namespace TecnoPCLuisOptimizer
         // BACKUP
         // ============================================================
 
-        private void Backup_Click(
-            object sender,
-            RoutedEventArgs e)
+        private void Backup_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(
-                "Backup próximamente");
+            new Views.VentanaBackup { Owner = this }.ShowDialog();
         }
 
 
@@ -521,12 +387,10 @@ namespace TecnoPCLuisOptimizer
         // CONFIGURACIÓN
         // ============================================================
 
-        private void Configuracion_Click(
-            object sender,
-            RoutedEventArgs e)
+        private void Configuracion_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(
-                "Configuración próximamente");
+            System.Diagnostics.Process.Start(
+                new System.Diagnostics.ProcessStartInfo("ms-settings:") { UseShellExecute = true });
         }
     }
 }
