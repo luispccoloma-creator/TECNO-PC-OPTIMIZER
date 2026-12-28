@@ -1,0 +1,28 @@
+Windows Registry Editor Version 5.00
+
+[-HKEY_CLASSES_ROOT\DesktopBackground\Shell\AdvancedStartup]
+
+[-HKEY_CLASSES_ROOT\DesktopBackground\Shell\ChooseMode]
+
+[-HKEY_CLASSES_ROOT\DesktopBackground\Shell\ControlPanel]
+
+[-HKEY_CLASSES_ROOT\DesktopBackground\Shell\Personalization]
+
+[-HKEY_CLASSES_ROOT\DesktopBackground\Shell\RepairWindowsImage]
+
+[-HKEY_CLASSES_ROOT\DesktopBackground\Shell\RepararWindows]
+
+[-HKEY_CLASSES_ROOT\DesktopBackground\Shell\Restart Explorer]
+
+[-HKEY_CLASSES_ROOT\DesktopBackground\Shell\SafeMode]
+
+[-HKEY_CLASSES_ROOT\DesktopBackground\Shell\TurnOffDisplay]
+
+[-HKEY_CLASSES_ROOT\DesktopBackground\Shell\USB]
+
+[-HKEY_CLASSES_ROOT\DesktopBackground\Shell\WindowsFirewall]
+
+[-HKEY_CLASSES_ROOT\DesktopBackground\Shell\WindowsUpdate]
+
+[-HKEY_CLASSES_ROOT\DesktopBackground\Shell\WinXclassicMenu]
+

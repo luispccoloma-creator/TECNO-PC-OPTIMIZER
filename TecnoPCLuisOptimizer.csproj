@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
@@ -29,6 +29,15 @@
 	<ItemGroup>
 		<Resource Include="Assets\Background\tech-bg.jpg" />
 		<Resource Include="Assets\Logo\logo.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Update="26h2 ACTUAL.reg">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	  <None Update="Quitar-menu-TecnoPCLuis.reg">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
 	</ItemGroup>
 
 </Project>

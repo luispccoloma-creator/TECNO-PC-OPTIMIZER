@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -27,8 +28,62 @@ namespace TecnoPCLuisOptimizer.Views
             Agregar(panel, "☀ Modo claro", "#B45309", () => Modo(1));
             Agregar(panel, "⬇ Descargar Muelle (dock)", "#2E7D32", () =>
                 Abrir("https://github.com/crafter-station/Muelle/releases/latest/download/Muelle-Setup.exe"));
+            Agregar(panel, "🖱 Agregar menú al clic derecho", "#0277BD", AplicarMenu);
+            Agregar(panel, "↩ Quitar menú del clic derecho", "#C62828", QuitarMenu);
             Content = panel;
         }
+
+        private static void AplicarMenu()
+        {
+            if (!Confirmar("Se agregarán opciones al clic derecho del escritorio (modo seguro, firewall, USB, reparación y otras). Primero se guardará una copia en Documentos. ¿Continuar?")) return;
+
+            string copia = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                $"Copia-menu-{DateTime.Now:yyyyMMdd-HHmmss}.reg");
+
+            if (Reg($"export HKCR\\DesktopBackground \"{copia}\" /y") != 0)
+            {
+                MessageBox.Show("No se pudo crear la copia. No se cambió nada.");
+                return;
+            }
+
+            Importar("26h2 ACTUAL.reg");
+        }
+
+        private static void QuitarMenu()
+        {
+            if (!Confirmar("Se quitarán los menús del clic derecho, incluso los que ya tenías antes con el mismo nombre. ¿Continuar?")) return;
+            Importar("Quitar-menu-TecnoPCLuis.reg");
+        }
+
+        private static void Importar(string nombre)
+        {
+            string ruta = Path.Combine(AppContext.BaseDirectory, nombre);
+            if (!File.Exists(ruta))
+            {
+                MessageBox.Show("No se encontró el archivo: " + nombre);
+                return;
+            }
+
+            MessageBox.Show(Reg($"import \"{ruta}\"") == 0
+                ? "Listo."
+                : "Windows informó un error. Es posible que solo se haya aplicado una parte.");
+        }
+
+        private static int Reg(string argumentos)
+        {
+            using var proceso = Process.Start(new ProcessStartInfo("reg.exe", argumentos)
+            {
+                UseShellExecute = true,
+                Verb = "runas",
+                WindowStyle = ProcessWindowStyle.Hidden
+            })!;
+            proceso.WaitForExit();
+            return proceso.ExitCode;
+        }
+
+        private static bool Confirmar(string mensaje) =>
+            MessageBox.Show(mensaje, "Confirmar", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes;
 
         private static void ElegirTema()
         {
@@ -55,7 +110,9 @@ namespace TecnoPCLuisOptimizer.Views
         {
             var b = new Button
             {
-                Content = texto, Height = 34, Margin = new Thickness(0, 8, 0, 0),
+                Content = texto,
+                Height = 34,
+                Margin = new Thickness(0, 8, 0, 0),
                 Foreground = Brushes.White,
                 Background = (SolidColorBrush)new BrushConverter().ConvertFromString(color)!
             };
