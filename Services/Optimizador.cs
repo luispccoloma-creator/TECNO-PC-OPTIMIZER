@@ -28,6 +28,12 @@ namespace TecnoPCLuisOptimizer.Services
             new("Quitar sugerencias del menú Inicio", Ver + "ContentDeliveryManager", "SystemPaneSuggestionsEnabled", 0),
         };
 
+        public static bool EstaAplicado(Ajuste a)
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(a.Ruta);
+            return key?.GetValue(a.Clave)?.ToString() == a.Valor.ToString();
+        }
+
         public static void Aplicar(Ajuste a)
         {
             using var copia = Registry.CurrentUser.CreateSubKey(Copia);
@@ -85,7 +91,7 @@ namespace TecnoPCLuisOptimizer.Services
             int borrados = 0;
             foreach (var f in archivos)
             {
-                try { f.Delete(); borrados++; }
+                try { long n = f.Length; f.Delete(); Extras.BytesLiberados += n; borrados++; }
                 catch (IOException) { }               // en uso
                 catch (UnauthorizedAccessException) { }
             }

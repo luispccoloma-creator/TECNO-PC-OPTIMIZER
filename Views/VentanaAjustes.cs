@@ -21,7 +21,7 @@ namespace TecnoPCLuisOptimizer.Views
             var casillas = new List<CheckBox>();
             foreach (var a in Optimizador.Ajustes.Where(a => a.Sirve(perfil)))
             {
-                var c = new CheckBox { Content = Texto(a.Nombre), Tag = a, IsChecked = true, Margin = new Thickness(0, 6, 0, 0) };
+                var c = new CheckBox { Content = Texto(a.Nombre + (Optimizador.EstaAplicado(a) ? "  ✔ Aplicado" : "  · Sin aplicar")), Tag = a, IsChecked = true, Margin = new Thickness(0, 6, 0, 0) };
                 casillas.Add(c);
                 panel.Children.Add(c);
             }
@@ -29,6 +29,7 @@ namespace TecnoPCLuisOptimizer.Views
             panel.Children.Add(Boton("Aplicar lo marcado", () =>
             {
                 var elegidos = casillas.Where(c => c.IsChecked == true).ToList();
+                if (!Extras.PuntoRestauracion()) return;
                 foreach (var c in elegidos) Optimizador.Aplicar((Ajuste)c.Tag);
                 MessageBox.Show(elegidos.Count + " ajustes aplicados. Cierra sesión o reinicia para verlos.");
                 Close();
@@ -36,6 +37,9 @@ namespace TecnoPCLuisOptimizer.Views
 
             panel.Children.Add(Boton("Deshacer todos los cambios", () =>
                 MessageBox.Show(Optimizador.DeshacerTodo() + " ajustes restaurados.")));
+
+            panel.Children.Add(Boton("Guardar reporte en el Escritorio", () =>
+                MessageBox.Show("Reporte guardado en:\n" + Extras.CrearReporte())));
 
             Content = panel;
         }

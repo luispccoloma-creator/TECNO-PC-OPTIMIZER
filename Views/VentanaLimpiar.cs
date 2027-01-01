@@ -27,7 +27,15 @@ namespace TecnoPCLuisOptimizer.Views
             var panel = new StackPanel { Margin = new Thickness(20) };
 
             var rapida = Boton("🧹 Limpieza rápida de temporales", Brushes.DarkGreen);
-            rapida.Click += (s, e) => Rapida();
+            rapida.Click += async (s, e) =>
+            {
+                rapida.IsEnabled = false;
+                rapida.Content = "Trabajando...";
+                try { await Rapida(); }
+                catch (Exception ex) { MessageBox.Show("No se pudo limpiar: " + ex.Message); }
+                rapida.Content = "🧹 Limpieza rápida de temporales";
+                rapida.IsEnabled = true;
+            };
             panel.Children.Add(rapida);
 
             var avanzada = Boton("🐾 Abrir Cleanmgr+", Brushes.DarkSlateBlue);
@@ -84,14 +92,17 @@ namespace TecnoPCLuisOptimizer.Views
             Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(exe)! });
         }
 
-        private static void Rapida()
+        private static async Task Rapida()
         {
-            var archivos = Optimizador.BuscarTemporales();
+            var archivos = await Task.Run(Optimizador.BuscarTemporales);
             double mb = archivos.Sum(f => f.Length) / 1048576.0;
             var r = MessageBox.Show($"Hay {archivos.Count} archivos temporales ({mb:N0} MB). Se borrarán para siempre. ¿Continuar?",
                 "Limpieza", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (r == MessageBoxResult.Yes)
-                MessageBox.Show(Optimizador.Borrar(archivos) + " archivos borrados.");
+                {
+                int n = await Task.Run(() => Optimizador.Borrar(archivos));
+                MessageBox.Show(n + " archivos borrados.");
+            }
         }
 
         private static Button Boton(string texto, Brush color) =>

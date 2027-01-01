@@ -36,6 +36,22 @@ namespace TecnoPCLuisOptimizer.Views
                 }
             }
 
+            panel.Children.Add(Texto("\nDe todo el equipo y carpeta Inicio (solo lectura):"));
+            foreach (string ruta in new[] { Run, @"Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Run" })
+            {
+                using var equipo = Registry.LocalMachine.OpenSubKey(ruta);
+                foreach (string nombre in equipo?.GetValueNames() ?? Array.Empty<string>())
+                    panel.Children.Add(Texto("• " + nombre));
+            }
+            foreach (var carpeta in new[] { Environment.SpecialFolder.Startup, Environment.SpecialFolder.CommonStartup })
+            {
+                string dir = Environment.GetFolderPath(carpeta);
+                if (!System.IO.Directory.Exists(dir)) continue;
+                foreach (string archivo in System.IO.Directory.GetFiles(dir))
+                    if (!archivo.EndsWith("desktop.ini", StringComparison.OrdinalIgnoreCase))
+                        panel.Children.Add(Texto("• " + System.IO.Path.GetFileNameWithoutExtension(archivo)));
+            }
+
             var mas = new Button { Content = "Ver todos en Windows", Height = 32, Margin = new Thickness(0, 16, 0, 0) };
             mas.Click += (s, e) => System.Diagnostics.Process.Start(
                 new System.Diagnostics.ProcessStartInfo("ms-settings:startupapps") { UseShellExecute = true });

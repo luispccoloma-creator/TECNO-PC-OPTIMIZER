@@ -47,6 +47,7 @@ namespace TecnoPCLuisOptimizer.Views
                 return;
             }
 
+            if (!TecnoPCLuisOptimizer.Services.Extras.PuntoRestauracion()) return;
             Importar("26h2 ACTUAL.reg");
         }
 
